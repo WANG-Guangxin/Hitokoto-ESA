@@ -1,0 +1,12 @@
+{
+  // ESA 项目配置：https://github.com/aliyun/alibabacloud-esa-cli/blob/master/docs/Config_zh_CN.md
+  // 只配 entry、不配 assets，就是一个纯边缘函数应用。
+  "name": "hitokoto-esa",
+  "description": "一言（Hitokoto）API —— 阿里云 ESA 函数和 Pages 版",
+  "entry": "./src/index.js",
+  // 让所有请求先经过边缘函数（本应用没有静态资源，等价于兜底全量接管）。
+  "edgeFunctionFirst": true,
+  "dev": {
+    "port": 18080
+  }
+}

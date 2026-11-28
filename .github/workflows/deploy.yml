@@ -1,0 +1,59 @@
+name: Deploy to ESA
+
+# 可选：用 esa-cli 在 GitHub Actions 里直接发布。
+# 如果你在 ESA 控制台把仓库接入了「函数和 Pages」，推送 main 会由 ESA 自动构建，
+# 就不需要这个工作流，删掉即可。
+#
+# 需要的仓库 Secrets（Settings → Secrets and variables → Actions）：
+#   ESA_ACCESS_KEY_ID     RAM 用户的 AccessKey ID（建议只授 AliyunESAFullAccess）
+#   ESA_ACCESS_KEY_SECRET RAM 用户的 AccessKey Secret
+# 没配 Secret 时工作流会跳过部署步骤，不会报错。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "esa.jsonc"
+      - "package.json"
+
+concurrency:
+  group: deploy-esa
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check ESA credentials
+        id: guard
+        env:
+          ESA_ACCESS_KEY_ID: ${{ secrets.ESA_ACCESS_KEY_ID }}
+          ESA_ACCESS_KEY_SECRET: ${{ secrets.ESA_ACCESS_KEY_SECRET }}
+        run: |
+          if [ -z "$ESA_ACCESS_KEY_ID" ] || [ -z "$ESA_ACCESS_KEY_SECRET" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "ESA secrets are not configured, skipping deploy."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit version and deploy
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          ESA_ACCESS_KEY_ID: ${{ secrets.ESA_ACCESS_KEY_ID }}
+          ESA_ACCESS_KEY_SECRET: ${{ secrets.ESA_ACCESS_KEY_SECRET }}
+        # 用 npx 拉 esa-cli，而不是 npm ci：esa-cli 依赖的 esbuild 有 postinstall，
+        # npm 11 默认会拦 install script，npx 这条路径已在本地验证可用。
+        run: npx --yes esa-cli@1.0.14 deploy --description "CI deploy ${GITHUB_SHA::7}" --no-preview

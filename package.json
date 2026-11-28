@@ -1,0 +1,23 @@
+{
+  "name": "hitokoto-esa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "一言（Hitokoto）API，跑在阿里云 ESA 函数和 Pages 的边缘函数上。数据集基于 hitokoto-osc/sentences-bundle。",
+  "type": "module",
+  "license": "AGPL-3.0",
+  "scripts": {
+    "dev": "esa-cli dev",
+    "build:index": "node scripts/build-index.mjs",
+    "check:index": "node scripts/build-index.mjs --check",
+    "sync:sentences": "node scripts/sync-sentences.mjs",
+    "test": "node scripts/smoke-test.mjs && node scripts/smoke-test.mjs --fallback",
+    "deploy": "esa-cli deploy",
+    "commit:version": "esa-cli commit"
+  },
+  "devDependencies": {
+    "esa-cli": "^1.0.14"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
