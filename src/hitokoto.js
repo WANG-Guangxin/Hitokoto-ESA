@@ -17,8 +17,8 @@ import sentenceIndex from "./sentence-index.js";
 import { compressedSentences } from "./data/index.js";
 import { gunzipToText } from "./inflate.js";
 
-/** 部署后建议改成你自己的仓库地址，会写进 X-Source-Code 响应头。 */
-const REPO_URL = "https://github.com/your-name/hitokoto-esa";
+/** 会写进 X-Source-Code 响应头，fork 后改成你自己的仓库地址即可。 */
+const REPO_URL = "https://github.com/WANG-Guangxin/Hitokoto-ESA";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
