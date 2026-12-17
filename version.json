@@ -1,7 +1,7 @@
 {
   "protocol_version": "1.0.1",
-  "bundle_version": "1.0.1422",
-  "updated_at": 1797329384145,
+  "bundle_version": "1.0.1427",
+  "updated_at": 1797422506089,
   "categories": {
     "path": "./categories.json",
     "timestamp": 1597712000881,
@@ -53,17 +53,17 @@
       "name": "网络",
       "key": "f",
       "path": "./sentences/f.json",
-      "timestamp": 1619244060725,
-      "sha256": "jTTXlHXNpf8jTPDvlqciHgmKarOQbLisoor4OMjRO1Q=",
-      "size": 592537
+      "timestamp": 1797420688585,
+      "sha256": "9GSYVdXcJIJq0EOPl3QIXO/pPr0581OU3jCFXVPfZoI=",
+      "size": 592888
     },
     {
       "name": "其他",
       "key": "g",
       "path": "./sentences/g.json",
-      "timestamp": 1797166110791,
-      "sha256": "FiQH4BnrO036xvuEfIf1nUM5xOcKyXLg2/6aS3dLkiQ=",
-      "size": 720966
+      "timestamp": 1797422506089,
+      "sha256": "oRkXVriiJMljv2kZ3T+cU9Wovuobiqnwv7JPZCwXfsQ=",
+      "size": 722094
     },
     {
       "name": "影视",
@@ -77,9 +77,9 @@
       "name": "诗词",
       "key": "i",
       "path": "./sentences/i.json",
-      "timestamp": 1619096460750,
-      "sha256": "tAKh8yfBTF7JA0pQKACekpKLyJYAQrvDy6qZvHUdcvg=",
-      "size": 284740
+      "timestamp": 1797417052944,
+      "sha256": "jqCxl8Ame1NjtdzfG1xL7sKxq58FKGQzb7kuVnFp8I8=",
+      "size": 285098
     },
     {
       "name": "网易云",
