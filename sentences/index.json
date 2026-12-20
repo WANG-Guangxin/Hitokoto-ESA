@@ -1,6 +1,6 @@
 {
-  "version": "e505c27bcbf3",
-  "total": 11371,
+  "version": "74d75438c493",
+  "total": 11372,
   "generatedBy": "scripts/build-index.mjs",
   "categories": {
     "a": {
@@ -651,7 +651,7 @@
       }
     },
     "i": {
-      "count": 761,
+      "count": 762,
       "maxLength": 68,
       "lengths": {
         "5": 1,
@@ -673,7 +673,7 @@
         "23": 3,
         "24": 16,
         "25": 2,
-        "26": 9,
+        "26": 10,
         "27": 2,
         "28": 6,
         "29": 1,
