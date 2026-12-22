@@ -1,7 +1,7 @@
 {
   "protocol_version": "1.0.1",
-  "bundle_version": "1.0.1434",
-  "updated_at": 1797771844157,
+  "bundle_version": "1.0.1437",
+  "updated_at": 1797860078151,
   "categories": {
     "path": "./categories.json",
     "timestamp": 1597712000881,
@@ -61,9 +61,9 @@
       "name": "其他",
       "key": "g",
       "path": "./sentences/g.json",
-      "timestamp": 1797510713327,
-      "sha256": "ZMkYG0+WHXzGnYikuOoqxK8bV92AurGyAFewxJ8co9M=",
-      "size": 722480
+      "timestamp": 1797860078151,
+      "sha256": "Nj8pwiU1p5V3m+s9ZDHQRlN6R9SN2QLZ5EekZa3IOww=",
+      "size": 723722
     },
     {
       "name": "影视",
